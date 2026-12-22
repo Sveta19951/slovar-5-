@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Толковый словарь пятиклассника</title>
+<style>
+:root{
+  --bg:#faf5ea; --paper:#fffdf7; --ink:#2e2a25; --line:#e6dcc8;
+  --green:#2f5d50; --green-d:#23463c; --brick:#c4552d; --soft:#f3ecdd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"PT Sans",Arial,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+
+header.site{background:linear-gradient(180deg,#2f5d50,#23463c);color:#f6f1e4;padding:56px 0 40px}
+header.site h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,5vw,44px);line-height:1.15}
+header.site .sub{margin-top:12px;font-size:19px;max-width:620px;color:#e8e0cc}
+.hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero .text{flex:1 1 380px}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;padding:5px 14px;font-size:14px;letter-spacing:.4px;margin-bottom:16px}
+.book-art{flex:0 1 260px}
+.stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.stats b{font-size:26px;font-family:Georgia,serif;display:block;color:#fff}
+.stats span{font-size:14px;color:#e8e0cc}
+
+section{padding:36px 0}
+h2{font-family:Georgia,serif;font-size:26px;margin-bottom:14px;color:var(--green-d)}
+.lead{max-width:700px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.howto .card{margin:0}
+.howto .card b{display:block;margin-bottom:4px;color:var(--green-d)}
+.icon{width:34px;height:34px;margin-bottom:8px;display:block}
+
+.searchbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#q{flex:1 1 260px;font:inherit;padding:11px 16px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+#q:focus{border-color:var(--green)}
+.alphabet{display:flex;flex-wrap:wrap;gap:2px;margin-top:10px}
+.alphabet a{min-width:32px;text-align:center;padding:3px 4px;border-radius:8px;text-decoration:none;font-weight:bold;color:var(--green-d)}
+.alphabet a:hover{background:var(--soft)}
+.count{font-size:14px;color:#7a7264;margin-top:8px}
+
+.entry{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--green);
+  border-radius:10px;padding:16px 20px;margin:0 0 14px;transition:box-shadow .2s,transform .2s}
+.entry:hover{box-shadow:0 6px 18px rgba(47,93,80,.12);transform:translateY(-2px)}
+.entry h3{font-family:Georgia,serif;font-size:23px;color:var(--green-d)}
+.entry .tag{display:inline-block;background:var(--soft);color:#6b5d3f;font-size:12.5px;
+  border-radius:999px;padding:2px 10px;margin-left:10px;vertical-align:middle}
+.entry p{margin-top:7px}
+.entry .ex{font-style:italic;color:#4d463b}
+.entry .ex::before{content:"Пример: ";font-style:normal;font-weight:bold;color:var(--brick)}
+.entry .src{margin-top:8px;font-size:13.5px;color:#7a7264}
+.letterhead{font-family:Georgia,serif;font-size:22px;color:var(--brick);margin:26px 0 12px;
+  border-bottom:2px dashed var(--line);padding-bottom:6px}
+.hidden-entry{display:none}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js-ready .reveal{opacity:0}
+.js-ready .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+footer{background:#2b2721;color:#cfc5b0;padding:26px 0;font-size:14.5px}
+footer b{color:#f6f1e4}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hero">
+    <div class="text">
+      <span class="badge">Проектная работа · 5 класс</span>
+      <h1>Толковый словарь пятиклассника</h1>
+      <p class="sub">Незнакомые и редкие слова из книг, которые мы читаем в 5 классе, — с толкованием, примером и указанием источника.</p>
+      <div class="stats">
+        <div><b>50</b><span>слов в словаре</span></div>
+        <div><b>5</b><span>авторов-источников</span></div>
+        <div><b>∞</b><span>причин читать бумажные и электронные книги</span></div>
+      </div>
+    </div>
+    <div class="book-art">
+      <svg viewBox="0 0 260 200" width="260" height="200" role="img" aria-label="Открытая книга">
+        <path d="M130 40 C105 22 70 18 30 26 L30 160 C70 152 105 156 130 174 Z" fill="#f6f1e4" stroke="#e8e0cc" stroke-width="3"/>
+        <path d="M130 40 C155 22 190 18 230 26 L230 160 C190 152 155 156 130 174 Z" fill="#fdf9ee" stroke="#e8e0cc" stroke-width="3"/>
+        <path d="M130 40 L130 174" stroke="#e8e0cc" stroke-width="3"/>
+        <line x1="48" y1="60" x2="112" y2="55" stroke="#c9bfa6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="48" y1="82" x2="112" y2="77" stroke="#c9bfa6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="48" y1="104" x2="100" y2="100" stroke="#c9bfa6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="148" y1="55" x2="212" y2="60" stroke="#c9bfa6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="148" y1="77" x2="212" y2="82" stroke="#c9bfa6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="148" y1="100" x2="196" y2="104" stroke="#c9bfa6" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="130" cy="40" r="5" fill="#c4552d"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Как пользоваться словарём</h2>
+    <div class="howto">
+      <div class="card"><svg class="icon" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="9" stroke="#2f5d50" stroke-width="3"/><line x1="22" y1="22" x2="30" y2="30" stroke="#2f5d50" stroke-width="3" stroke-linecap="round"/></svg>
+        <b>Найдите слово</b>Введите его в поисковую строку — список сразу сузится до нужных статей.</div>
+      <div class="card"><svg class="icon" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M5 10h24M5 17h24M5 24h16" stroke="#2f5d50" stroke-width="3" stroke-linecap="round"/></svg>
+        <b>Пролистайте по буквам</b>Нажмите букву в указателе — и вы перейдёте к первой статье на неё.</div>
+      <div class="card"><svg class="icon" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="5" y="6" width="24" height="22" rx="3" stroke="#2f5d50" stroke-width="3"/><line x1="10" y1="13" x2="24" y2="13" stroke="#c4552d" stroke-width="3" stroke-linecap="round"/><line x1="10" y1="19" x2="24" y2="19" stroke="#c9bfa6" stroke-width="3" stroke-linecap="round"/><line x1="10" y1="25" x2="19" y2="25" stroke="#c9bfa6" stroke-width="3" stroke-linecap="round"/></svg>
+        <b>Прочитайте статью</b>У каждого слова — толкование, пример и книга, из которой оно пришло.</div>
+    </div>
+  </div>
+</section>
+
+<div class="searchbar">
+  <div class="wrap">
+    <div class="searchrow">
+      <input type="search" id="q" placeholder="Начните вводить слово, например: каморка" aria-label="Поиск по словарю">
+    </div>
+    <nav class="alphabet" id="alphabet" aria-label="Алфавитный указатель"><a href="#letter-А">А</a>
+<a href="#letter-Б">Б</a>
+<a href="#letter-В">В</a>
+<a href="#letter-Г">Г</a>
+<a href="#letter-Д">Д</a>
+<a href="#letter-З">З</a>
+<a href="#letter-К">К</a>
+<a href="#letter-Л">Л</a>
+<a href="#letter-М">М</a>
+<a href="#letter-Н">Н</a>
+<a href="#letter-О">О</a>
+<a href="#letter-П">П</a>
+<a href="#letter-Р">Р</a>
+<a href="#letter-С">С</a>
+<a href="#letter-У">У</a>
+<a href="#letter-Х">Х</a>
+<a href="#letter-Ц">Ц</a>
+<a href="#letter-Ч">Ч</a></nav>
+    <p class="count" id="count"></p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap" id="entries"></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Откуда мы брали слова</h2>
+    <div class="card"><p>Слова собраны из произведений, которые изучаются на уроках литературы в 5 классе: И. С. Тургенев «Муму», басни И. А. Крылова, В. Г. Короленко «Дурное общество», В. П. Астафьев «Васюткино озеро», пролог к поэме А. С. Пушкина «Руслан и Людмила», а также из словаря литературоведческих терминов.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>Проектная работа: «Что лучше — книжный словарь или электронный?»</b><br>
+  Электронный толковый словарь пятиклассника · 50 слов · 2026</div>
+</footer>
+
+<script>
+var WORDS = [{"w": "аллегория", "tag": "литературный термин", "def": "изображение отвлечённого понятия через конкретный предмет или образ.", "ex": "Лиса в баснях Крылова — аллегория хитрости.", "src": "басни И. А. Крылова"}, {"w": "барыня", "tag": "устаревшее", "def": "госпожа, знатная и богатая женщина, хозяйка дома.", "ex": "Барыня открыла окно и попросила Герасима прибраться во дворе.", "src": "И. С. Тургенев «Муму»"}, {"w": "басня", "tag": "литературный термин", "def": "короткое произведение, в котором животные и предметы действуют как люди, а в конце звучит мораль.", "ex": "В баснях Крылова звери говорят и ведут себя как люди.", "src": null}, {"w": "беситься", "tag": "глагол", "def": "приходить в ярость, горячиться, сердиться.", "ex": "Невежа бесится, когда его не соглашаются слушаться.", "src": null}, {"w": "браниться", "tag": "глагол", "def": "ругаться, сердито кричать друг на друга.", "ex": "Друзья поспорили, но не стали браниться.", "src": null}, {"w": "брег", "tag": "устаревшее", "def": "берег.", "ex": "В старинных стихах вместо слова «берег» поэты писали «брег».", "src": null}, {"w": "былина", "tag": "литературный термин", "def": "русская народная песня-сказание о богатырях и героях прошлого.", "ex": "На уроке литературы мы слушали былину об Илье Муромце.", "src": null}, {"w": "витязь", "tag": "устаревшее", "def": "богатырь, доблестный воин в старинных сказаниях.", "ex": "В былинах витязи защищают русскую землю.", "src": "А. С. Пушкин, пролог к поэме «Руслан и Людмила»"}, {"w": "гипербола", "tag": "литературный термин", "def": "художественное преувеличение.", "ex": "«Я повторил тебе это сто раз!» — гипербола.", "src": null}, {"w": "глухомань", "tag": "разговорное", "def": "глухое, отдалённое от городов и дорог место.", "ex": "Васютка заблудился в тайге, в самой глухомани.", "src": "В. П. Астафьев «Васюткино озеро»"}, {"w": "дворня", "tag": "разговорное", "def": "дворовая собака.", "ex": "Наша дворня радостно лает, встречая хозяев.", "src": null}, {"w": "заискивать", "tag": "глагол", "def": "искать чьего-то расположения лестью и угодливостью.", "ex": "Лестью заискивают перед теми, от кого хотят получить выгоду.", "src": null}, {"w": "забубённый", "tag": "устаревшее", "def": "лихой, отчаянный, смелый.", "ex": "Соседи называли Герасима забубённой головушкой.", "src": "И. С. Тургенев «Муму»"}, {"w": "заунывный", "tag": "прилагательное", "def": "печальный, тоскливый, наводящий грусть.", "ex": "Ночью со двора доносился заунывный вой собаки.", "src": "И. С. Тургенев «Муму»"}, {"w": "каморка", "tag": "существительное", "def": "маленькая комната под крышей или в чулане.", "ex": "Свою каморку Герасим содержал в образцовом порядке.", "src": "И. С. Тургенев «Муму»"}, {"w": "кум", "tag": "устаревшее", "def": "крёстный отец по отношению к родителям крестника; так в старину называли и близких приятелей.", "ex": "В старину кумом называли не только крёстного, но и доброго приятеля.", "src": null}, {"w": "кудесник", "tag": "устаревшее", "def": "волшебник, чародей.", "ex": "В сказках кудесник вызывает дивные видения.", "src": "А. С. Пушкин «У Лукоморья»"}, {"w": "левесть", "tag": "существительное", "def": "угодливые, неискренние похвалы ради выгоды.", "ex": "Ворона потеряла сыр, поверив лести Лисицы.", "src": "И. А. Крылов «Ворона и Лисица»"}, {"w": "летопись", "tag": "существительное", "def": "запись исторических событий по годам.", "ex": "Древние монахи вели летопись важнейших событий.", "src": null}, {"w": "метафора", "tag": "литературный термин", "def": "скрытое сравнение: слово, употреблённое в переносном значении.", "ex": "«Горит костёр рябины красной» — метафора из стихотворения Есенина.", "src": null}, {"w": "мораль", "tag": "существительное", "def": "вывод, поучение, которым заканчивается басня.", "ex": "Мораль басни «Ворона и Лисица»: льстец всегда найдёт слушателя.", "src": "И. А. Крылов"}, {"w": "невежа", "tag": "существительное", "def": "грубый человек, не соблюдающий правил приличия.", "ex": "Невежа толкнул прохожего и не извинился.", "src": null}, {"w": "невежда", "tag": "существительное", "def": "необразованный человек, который не разбирается в чём-то.", "ex": "Осёл в басне оказался невеждой в музыке.", "src": "И. А. Крылов «Осёл и Соловей»"}, {"w": "невод", "tag": "устаревшее", "def": "большая рыболовная сеть, которую тянут с берега или с лодки.", "ex": "Старик закинул в море невод, чтобы поймать рыбу.", "src": "А. С. Пушкин «Сказка о рыбаке и рыбке»"}, {"w": "немой", "tag": "прилагательное", "def": "тот, кто не может говорить.", "ex": "Немота не мешала Герасиму быть самым сильным и ловким.", "src": "И. С. Тургенев «Муму»"}, {"w": "неотступно", "tag": "наречие", "def": "не отставая, постоянно следуя за кем-то.", "ex": "Муму неотступно следовала за хозяином.", "src": "И. С. Тургенев «Муму»"}, {"w": "олицетворение", "tag": "литературный термин", "def": "наделение предметов и явлений природы свойствами живых существ.", "ex": "У Есенина заря «обсыпает ветви» серебром — это олицетворение.", "src": null}, {"w": "очи", "tag": "устаревшее", "def": "глаза (в поэтической речи).", "ex": "В народных песнях вместо слова «глаза» поют «очи».", "src": null}, {"w": "перекат", "tag": "существительное", "def": "отмель на реке, где вода бежит быстро и шумно.", "ex": "Вода шумела на перекатах, и рыба держалась у берега.", "src": null}, {"w": "персонаж", "tag": "литературный термин", "def": "действующее лицо книги, фильма или спектакля.", "ex": "Главный персонаж рассказа — смелый мальчик Васютка.", "src": null}, {"w": "поклажа", "tag": "существительное", "def": "вещи, груз, который несут или везут с собой.", "ex": "Путешественники распределили поклажу на два рюкзака.", "src": null}, {"w": "проталина", "tag": "существительное", "def": "место, где растаял снег и открылась земля.", "ex": "В марте на полянах появились первые проталины.", "src": null}, {"w": "рифма", "tag": "литературный термин", "def": "созвучие концов стихотворных строк.", "ex": "В строках Есенина «под моим окном — точно серебром» слышна рифма.", "src": null}, {"w": "слобода", "tag": "устаревшее", "def": "в старину: поселение за чертой города.", "ex": "Герасим купил себе избу в далёкой слободе.", "src": "И. С. Тургенев «Муму»"}, {"w": "сравнение", "tag": "литературный термин", "def": "сопоставление предметов с помощью слов «как», «словно», «будто».", "ex": "«Принакрылась снегом, точно серебром» — сравнение.", "src": null}, {"w": "спозаранку", "tag": "наречие", "def": "с раннего утра, до рассвета.", "ex": "Герасим трудился спозаранку, до самой темноты.", "src": "И. С. Тургенев «Муму»"}, {"w": "спесивый", "tag": "прилагательное", "def": "надменный, высокомерный, важный.", "ex": "Спесивый человек не здоровается с соседями.", "src": null}, {"w": "строфа", "tag": "литературный термин", "def": "группа стихотворных строк, объединённых смыслом и рифмой.", "ex": "В стихотворении четыре строфы по четыре строки.", "src": null}, {"w": "суетиться", "tag": "глагол", "def": "торопливо и беспокойно делать что-то мелкое.", "ex": "Прежде чем суетиться, надо спокойно всё обдумать.", "src": null}, {"w": "сказание", "tag": "существительное", "def": "рассказ о событиях давно прошедших времён.", "ex": "Дедушкины сказания о войне запомнились на всю жизнь.", "src": null}, {"w": "уста", "tag": "устаревшее", "def": "губы, рот (в поэтической и торжественной речи).", "ex": "«Не сыпь мне соли на рану...» — в поэзии вместо «губ» говорят «уста».", "src": null}, {"w": "усердно", "tag": "наречие", "def": "старательно, с усердием.", "ex": "Герасим усердно работал в саду и огороде.", "src": "И. С. Тургенев «Муму»"}, {"w": "унылый", "tag": "прилагательное", "def": "грустный, тоскливый, мрачный.", "ex": "Осенью поле казалось унылым и серым.", "src": "В. Г. Короленко «Дурное общество»"}, {"w": "хижина", "tag": "существительное", "def": "маленькая бедная постройка, лачуга.", "ex": "Хижина, где жили Маруся и её отец, стояла у стены замка.", "src": "В. Г. Короленко «Дурное общество»"}, {"w": "чертоги", "tag": "устаревшее", "def": "богатые просторные покои, залы дворца.", "ex": "«Там царь Кащей над златом чахнет...» — сказочные чертоги полны сокровищ.", "src": "А. С. Пушкин «У Лукоморья»"}, {"w": "благоприобретённый", "tag": "устаревшее", "def": "нажитый собственным трудом, а не полученный по наследству.", "ex": "Сад дяди был благоприобретённый: он вырастил его сам.", "src": "В. Г. Короленко «Дурное общество»"}, {"w": "богатырь", "tag": "существительное", "def": "герой былин; человек огромной силы и отваги.", "ex": "Богатыри вставали на защиту родной земли.", "src": null}, {"w": "песнь", "tag": "устаревшее", "def": "торжественная песня или поэтическое произведение.", "ex": "«И днём и ночью кот учёный всё ходит по цепи кругом» — так начинается песнь о дивных краях.", "src": "А. С. Пушкин «У Лукоморья»"}, {"w": "цевница", "tag": "устаревшее", "def": "дудочка, свирель из тростника.", "ex": "В басне «Осёл и Соловей» хвалят цевницу, а не голос соловья.", "src": "И. А. Крылов «Осёл и Соловей»"}, {"w": "губерния", "tag": "устаревшее", "def": "область в царской России, которой управлял губернатор.", "ex": "В финале рассказа Герасим уехал в свою родную губернию.", "src": "И. С. Тургенев «Муму»"}];
+document.body.classList.add('js-ready');
+
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+function render(list){
+  var box=document.getElementById('entries');
+  if(!list.length){box.innerHTML='<p class="lead">Такого слова в словаре нет. Попробуйте найти его в бумажном словаре — и сравните, что было быстрее!</p>';return;}
+  var html='', cur=null;
+  list.forEach(function(it){
+    var l=it.w[0].toUpperCase();
+    if(l!==cur){cur=l;html+='<h2 class="letterhead" id="letter-'+l+'">'+l+'</h2>';}
+    html+='<article class="entry reveal"><h3>'+esc(it.w)+'<span class="tag">'+esc(it.tag)+'</span></h3>'
+      +'<p>'+esc(it.def)+'</p><p class="ex">'+esc(it.ex)+'</p>'
+      +(it.src?'<p class="src">Источник: '+esc(it.src)+'</p>':'')
+      +'</article>';
+  });
+  box.innerHTML=html;
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}
+  });},{threshold:.08});
+  box.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+}
+
+var all=WORDS.slice(), letterCount={};
+WORDS.forEach(function(it){var l=it.w[0].toUpperCase();letterCount[l]=(letterCount[l]||0)+1;});
+
+function show(list){
+  render(list);
+  document.getElementById('count').textContent='Найдено статей: '+list.length+' из 50';
+}
+show(all);
+
+var q=document.getElementById('q');
+q.addEventListener('input',function(){
+  var s=q.value.trim().toLowerCase();
+  if(!s){show(all);return;}
+  var res=WORDS.filter(function(it){
+    return (it.w+' '+it.def+' '+it.ex).toLowerCase().indexOf(s)!==-1;
+  });
+  document.querySelectorAll('.letterhead').forEach(function(h){h.remove();});
+  render(res); 
+  document.getElementById('count').textContent = res.length ? ('Найдено статей: '+res.length+' из 50') : '';
+});
+
+var alpha=document.getElementById('alphabet');
+alpha.addEventListener('click',function(e){
+  var a=e.target.closest('a'); if(!a) return;
+  q.value='';
+  show(all);
+  requestAnimationFrame(function(){
+    var t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
